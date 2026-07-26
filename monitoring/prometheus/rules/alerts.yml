@@ -1,0 +1,11 @@
+groups:
+  - name: pulseops-alerts
+    rules:
+      - alert: ApplicationDown
+        expr: up{job="pulseops-api"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "PulseOps API is down"
+          description: "Prometheus cannot reach the PulseOps API."
