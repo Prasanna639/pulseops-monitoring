@@ -7,7 +7,7 @@ app = FastAPI(title="PulseOps API")
 request_counter = Counter(
     "pulseops_requests_total",
     "Total number of requests",
-    ["endpoint"],
+    ["endpoint"], 
 )
 
 @app.get("/")

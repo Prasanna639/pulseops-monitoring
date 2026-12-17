@@ -14,7 +14,7 @@ services:
       - ./monitoring/prometheus/rules/:/etc/prometheus/rules/
     depends_on:
       - pulseops-api
-  
+
   grafana:
     image: grafana/grafana:13.1.0
     ports:
@@ -27,7 +27,7 @@ services:
   cadvisor:
     image: ghcr.io/google/cadvisor:0.55.1
     ports:
-      - "8080:8080"
+      - "8082:8080"
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:ro
@@ -37,5 +37,3 @@ services:
 
 volumes:
   grafana-data:
-
-  
